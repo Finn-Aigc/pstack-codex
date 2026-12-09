@@ -23,10 +23,9 @@ The remaining triggers live only here:
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
 - Code → name the data shape first. Across a function boundary → **architect**. Fan-out → **swarm**. Bakeoff → **arena**. Contested design → **interrogate**.
 - Prose, your reply included → **unslop**. Docs, PR descriptions, commit messages → **technical-writing**.
-- Before commit → `/deslop` from the `cursor-team-kit` plugin. Before review → **no-comments**.
-- Shipping UI / IDE / CLI → `control-ui` or `control-cli` from `cursor-team-kit`.
+- Before commit → **no-comments**.
 - A number you measured → **benchmark-checklist**.
-- PR status → the **Babysit** playbook, not Cursor's built-in babysit skill. Landing a green stack → the **Shipping** playbook.
+- PR status → the **Babysit** playbook. Landing a green stack → the **Shipping** playbook.
 - Bot review comments → judge each on its merits.
 - Long or unattended work → **show-me-your-work**.
 
@@ -85,17 +84,15 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `agent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
+**Use `agent_type: "poteto-agent"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `agent_type`. Respect it.
 
 **How to spawn in Codex.** Call `spawn_agent` with `agent_type`, `task_name`, and `message`.
-There is no `Task` tool, no `run_in_background`, no `readonly`, no `environment`, and no per-spawn `model`.
-Every field you would have passed as a Cursor Task option belongs in the `message` instead, and the agent file pins the model.
+A spawn takes no `readonly`, no `environment`, and no `model`. Put what you would have passed there in the `message` instead.
 
 **Model per role.** Codex takes the model from `~/.codex/agents/<agent>.toml`, so a skill never passes a slug.
 Set shared defaults under `[agents]` in `~/.codex/config.toml`: `default_subagent_model`,
 `default_subagent_reasoning_effort`, and `max_concurrent_threads_per_session`.
-No Cursor slug such as `claude-opus-5-5-xhigh-fast`, `claude-fable-5-2-high`, or `gemini-4-neon-xhigh` resolves here,
-and passing one fails the spawn. Raise or lower effort with the agent file or the `[agents]` default, not per call.
+Raise or lower effort with the agent file or the `[agents]` default, not per call.
 
 **Concurrency.** Codex allows four active agents including the parent. Fan out in batches of three, drain, then spawn the next batch.
 
