@@ -69,9 +69,19 @@ elif raw=$(gh pr list --author "@me" --state all --limit 1000 \
 fi
 [ -s "$prs" ] || echo "[]" > "$prs"
 
-# Transcripts dir: ~/.cursor/projects/<slugified-repo-path>/agent-transcripts.
+# Transcripts root: an explicit override when set, then Codex sessions, then
+# the legacy Cursor transcripts. An explicit PSTACK_SESSIONS_DIR wins even when
+# absent, so a caller can force a no-chat run without falling back.
 slug=$(printf '%s' "$main_wt" | sed 's#^/##; s#/#-#g')
-transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+if [ -n "${PSTACK_SESSIONS_DIR:-}" ]; then
+	transcripts="$PSTACK_SESSIONS_DIR"
+elif [ -d "$HOME/.codex/sessions" ]; then
+	transcripts="$HOME/.codex/sessions"
+elif [ -d "$HOME/.cursor/projects/$slug/agent-transcripts" ]; then
+	transcripts="$HOME/.cursor/projects/$slug/agent-transcripts"
+else
+	transcripts=""
+fi
 now=$(date +%s)
 
 echo "# base: $base"
@@ -108,11 +118,32 @@ git worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r wt;
 		'.[] | select(.head==$b) | "#\(.number)/\(.state)"' "$prs" 2>/dev/null | head -1)
 	[ -z "$pr" ] && pr="-"
 
-	# Most recent chat whose transcript operated in this worktree. Match path
-	# followed by "/" or a quote so glint-482 does not match glint-482-r37.
+	# Most recent chat whose transcript operated in this worktree. Check the
+	# path git prints, its physical path, and any root symlink spelling such as
+	# /tmp for /private/tmp. Match path followed by "/" or a quote so glint-482
+	# does not match glint-482-r37.
 	last="-"; last_ts=0
 	if [ -d "$transcripts" ]; then
-		f=$(rg -l -e "${wt}/" -e "${wt}\"" "$transcripts" 2>/dev/null \
+		phys=$(cd "$wt" 2>/dev/null && pwd -P)
+		wt_paths="$wt
+$phys"
+		for link in /*; do
+			[ -L "$link" ] || continue
+			target=$(cd "$link" 2>/dev/null && pwd -P) || continue
+			case "$phys" in
+			"$target"/*) wt_paths="$wt_paths
+$link${phys#"$target"}" ;;
+			esac
+		done
+		rg_args=()
+		while IFS= read -r p; do
+			[ -n "$p" ] || continue
+			rg_args[${#rg_args[@]}]="-e"; rg_args[${#rg_args[@]}]="${p}/"
+			rg_args[${#rg_args[@]}]="-e"; rg_args[${#rg_args[@]}]="${p}\""
+		done <<EOF
+$wt_paths
+EOF
+		f=$(rg -l "${rg_args[@]}" "$transcripts" 2>/dev/null \
 			| xargs stat "${stat_fmt[@]}" 2>/dev/null | sort -rn | head -1)
 		if [ -n "$f" ]; then last_ts=$(echo "$f" | awk '{print $1}')
 			last=$(fmt_day "$last_ts" 2>/dev/null); fi

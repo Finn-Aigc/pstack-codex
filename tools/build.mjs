@@ -102,6 +102,11 @@ const PATHS = [
   ["`.cursor/rules/**", "`AGENTS.md`"],
   [".cursor/rules/**", "AGENTS.md"],
   [".cursor/rules/*.mdc", "AGENTS.md"],
+  ["`.cursor/worktrees/myrepo/x`", "`~/.codex/worktrees/myrepo/x`"],
+  [
+    ", `~/Library/Application Support/Cursor` (`state.vscdb.backup`, and `snapshots/roots/<root>` where a `<root>` named for a folder you opened as a workspace balloons)",
+    "",
+  ],
   ["~/.cursor/rules/", "~/.codex/agents/"],
   [".cursor/rules/", "~/.codex/agents/"],
   ["~/.cursor/plugins/", "~/.codex/plugins/"],
