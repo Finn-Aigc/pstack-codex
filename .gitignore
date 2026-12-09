@@ -1,0 +1,4 @@
+upstream/pstack/
+.installed
+.DS_Store
+node_modules/

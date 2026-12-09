@@ -1,0 +1,7 @@
+{
+  "default": { "model": "lsme/deepseek-v4.1-flash-1017", "effort": "high" },
+  "agents": {
+    "poteto-agent": { "model": "lsme/deepseek-v4.1-flash-1017", "effort": "high" },
+    "comment-sicko": { "model": "lsme/deepseek-v4.1-flash-1017", "effort": "high" }
+  }
+}

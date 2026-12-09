@@ -1,0 +1,19 @@
+{
+  "name": "pstack-codex",
+  "interface": {
+    "displayName": "pstack (Codex)"
+  },
+  "plugins": [
+    {
+      "name": "pstack",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pstack"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
