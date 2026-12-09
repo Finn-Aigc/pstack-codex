@@ -545,7 +545,7 @@ swap("docs/guide/07-overnight.md", [
   ],
   [
     "A [Cursor Project](https://cursor.com/blog/projects) gives one coordinator agent a persistent thread. The coordinator doesn't write code. It directs subagents, which run in the cloud by default, so the work continues when your laptop is closed. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks.",
-    "One coordinator chat can hold a persistent thread for a body of work. The coordinator doesn't write code. It directs subagents, which run while the chat stays open. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks.",
+    "One coordinator chat can hold a body of work across many turns. The coordinator doesn't write code. It directs subagents, which run while the chat stays open, and it can spawn them in parallel. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks.",
   ],
   ["## Run many projects in parallel", "## Run many bodies of work in parallel"],
   [
@@ -663,14 +663,17 @@ swap("skills/poteto-mode/playbooks/visual-parity.md", [
 swap("docs/guide/07-overnight.md", [
   [
     "It's a checkable finish condition, an isolated worktree or cloud agent, and a decision log you audit in the morning.",
-    "It's a checkable finish condition, an isolated worktree per task, and a decision log you audit in the morning.",
+    "It's a checkable finish condition, one git worktree per task so parallel work cannot collide, and a decision log you audit in the morning.",
   ],
   [
     "Every loop above still waits for you to start it. A scheduled or event-driven automation removes that step.",
     "Every loop above still waits for you to start it. A Codex automation, scheduled or event-driven, removes that step.",
   ],
-  ["- Give each body of work its own Project, such as", "- Give each body of work its own chat, such as"],
-  ["- Drag related chats into the Project, finished ones included.", "- Keep the related chats together, finished ones included."],
+  ["- Give each body of work its own Project, such as", "- Give each body of work its own chat and its own git worktree, such as"],
+  [
+    "- Drag related chats into the Project, finished ones included. They become context for every agent in it.",
+    "- Keep the chats that belong to one body of work together, finished ones included. They become context for every agent in it.",
+  ],
   ["One prompt can carry a whole Project, from research through execution:", "One prompt can carry a whole body of work, from research through execution:"],
 ]);
 

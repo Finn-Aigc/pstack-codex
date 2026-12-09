@@ -1,6 +1,6 @@
 # Run work while you sleep
 
-This is the payoff for everything before it. An agent you can trust to verify its own work is an agent you can leave alone with a hard task. What makes that safe isn't hope. It's a checkable finish condition, an isolated worktree per task, and a decision log you audit in the morning.
+This is the payoff for everything before it. An agent you can trust to verify its own work is an agent you can leave alone with a hard task. What makes that safe isn't hope. It's a checkable finish condition, one git worktree per task so parallel work cannot collide, and a decision log you audit in the morning.
 
 ![She waves goodnight from the door while robots keep the factory running, one updating a DECISION LOG wall board under a BUILD LOOP ACTIVE sign.](./images/overnight.jpg)
 
@@ -93,12 +93,12 @@ A whole program, such as a migration across many packages, has no playbook of it
 
 ## Run many bodies of work in parallel
 
-One coordinator chat can hold a persistent thread for a body of work. The coordinator doesn't write code. It directs subagents, which run while the chat stays open. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review.
+One coordinator chat can hold a body of work across many turns. The coordinator doesn't write code. It directs subagents, which run while the chat stays open, and it can spawn them in parallel. Start your prompts to the coordinator with `/poteto-mode`, and the subagents it spawns follow the playbooks. Each agent it starts reads [`worker.md`](../../skills/poteto-mode/worker.md) first, so workers hold to the kickoff's bar, decide reversible calls instead of asking you, and open PRs ready for review.
 
 A few habits help:
 
-- Give each body of work its own chat, such as a feature, a migration, a perf push, or a tech-debt cleanup. Several can run side by side.
-- Keep the related chats together, finished ones included. They become context for every agent in it.
+- Give each body of work its own chat and its own git worktree, such as a feature, a migration, a perf push, or a tech-debt cleanup. Several can run side by side.
+- Keep the chats that belong to one body of work together, finished ones included. They become context for every agent in it.
 - Give each PR a verification swarm before it merges, and let Autopilot-stack or Autopilot-full carry the queue.
 - Ask the coordinator for a plan backed by data, and have it answer open questions with prototypes before it asks you.
 
